@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    # network_mode: "host" allows the Docker container to scrape your bare-metal Rust app on localhost
+    network_mode: "host"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+  grafana:
+    image: grafana/grafana:latest
+    network_mode: "host"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin

@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 1s
+
+scrape_configs:
+  - job_name: "rust_l2_engine"
+    static_configs:
+      # This is the Docker Host IP pointing to your Rust warp server
+      - targets: ["172.17.0.1:9090"]
